@@ -1,0 +1,58 @@
+{% extends "index.html" %}
+{% block conteudo %}
+ <!-- Área Principal: Conversa Aberta -->
+        <main class="chat-area" id="chat-ativo">
+            <div class="active-chat-container">
+                <header class="chat-header">
+                    <div class="chat-header-info">
+                        <a href="#" class="icon-btn mobile-only" title="Voltar">←</a>
+                        <div class="avatar">M</div>
+                        <div>
+                            <h3>Maria Silva</h3>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Mensagens Estáticas Simuladas -->
+                <div class="messages-container">
+                    <div class="date-divider">Hoje</div>
+
+                    <div class="message received">
+                        <span>Olá! Tudo bem? Conseguiste terminar a parte do layout?</span>
+                        <span class="message-time">10:40</span>
+                    </div>
+
+                    <div class="message sent">
+                        <span>Olá Maria! Sim, já separei o HTML e o CSS em ficheiros distintos.</span>
+                        <span class="message-time">10:42</span>
+                    </div>
+
+                    <div class="message received">
+                        <span>Excelente! Ficou muito mais organizado assim.</span>
+                        <span class="message-time">10:43</span>
+                    </div>
+
+                    <div class="message sent">
+                        <span>Verdade. Assim que quiseres, podemos rever os detalhes finais.</span>
+                        <span class="message-time">10:44</span>
+                    </div>
+
+                    <div class="message received">
+                        <span>Combinado! Amanhã envio-te o ficheiro.</span>
+                        <span class="message-time">10:45</span>
+                    </div>
+                </div>
+
+                <!-- Área de Envio de Mensagem -->
+                <form class="message-input-area" action="#">
+                    <input
+                        type="text"
+                        placeholder="Escreva uma mensagem..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn-send">Enviar</button>
+                </form>
+            </div>
+        </main>
+{% endblock  %}

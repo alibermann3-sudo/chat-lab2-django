@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncLab-Chat</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Lista de Chats -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h2>Conversas</h2>
+                <div class="header-actions">
+                    <a href="#modal-novo-chat" class="btn-primary">+ Novo Chat</a>
+                </div>
+            </header>
+
+            <div class="search-box">
+                <input type="text" placeholder="Pesquisar conversa...">
+            </div>
+
+            <!-- Lista de Chats Estáticos Simulados -->
+            <ul class="chat-list">
+            {% for chat in chats %}
+            <li class="chat-item active">
+                    <a href="mensagem1.html" class="chat-item-link">
+                        <div class="avatar">{{chat.emissor_id.first_name|first|upper}}</div>
+                        <div class="chat-item-info">
+                            <div class="chat-item-top">
+                                <span class="chat-item-name">{{chat.emissor_id.first_name}} {{chat.nome}}</span>
+                                <span class="chat-item-time">10:45</span>
+                            </div>
+                            <p class="chat-item-last-msg">{{chat.descricao}}</p>
+                        </div>
+                    </a>
+                </li>
+            {% endfor %}
+        </aside>
+
+{% block conteudo %}
+        <main class="chat-area">
+    <div class="welcome-panel">
+        <div class="welcome-card">
+    <div class="welcome-avatar" aria-hidden="true">💬</div>
+    <span class="welcome-badge">Chat</span>
+    <h2>Bem-vindo às suas conversas</h2>
+    <p>
+        Selecione uma conversa na lista à esquerda, crie um novo chat ou entre
+        diretamente numa sala/conversa disponível.
+    </p>
+
+    <div class="welcome-actions">
+        <a href="#modal-novo-chat" class="btn-primary">Criar Novo Chat</a>
+        <a href="#entrar-chat" class="btn-outline">Entrar em Chat</a>
+    </div>
+
+    <div id="entrar-chat" class="join-chat-box">
+        <form action="#" class="join-chat-form">
+            <input
+                type="text"
+                placeholder="Código ou nome do chat..."
+                aria-label="Código ou nome do chat"
+            >
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+    </div>
+</div>
+    </div>
+</main>
+{% endblock  %}
+
+    <!-- Modal: Criar Novo Chat (abre e fecha usando :target em CSS puro) -->
+    <div id="modal-novo-chat" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar Novo Chat</h3>
+                <a href="#" class="icon-btn" title="Fechar">&times;</a>
+            </div>
+            <form action="#">
+                <div class="form-group">
+                    <label for="chat-name-input">Nome da conversa / contacto</label>
+                    <input
+                        type="text"
+                        id="chat-name-input"
+                        placeholder="Ex: Turma A, Suporte, Ana..."
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="chat-type-select">Tipo</label>
+                    <select id="chat-type-select">
+                        <option value="privado">Privado</option>
+                        <option value="grupo">Grupo</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" class="btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn-primary">Criar Chat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
